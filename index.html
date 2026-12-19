@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102c43">
+  <meta name="description" content="Кирилл Холдобо — разработчик сайтов на WordPress и Tilda. Портфолио и цены.">
+  <title>Портфолио — Кирилл Холдобо</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f2efe7;
+      --paper2: #e7e4da;
+      --white: #fffefa;
+      --ink: #162e43;
+      --muted: #5d6c78;
+      --navy: #102c43;
+      --navy2: #193e5a;
+      --blue: #28779b;
+      --yellow: #f5ce24;
+      --orange: #e78154;
+      --line: rgba(22, 46, 67, .16);
+      --radius: 28px;
+      --shadow: 0 24px 70px rgba(14, 35, 53, .14);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    button { font: inherit; }
+    .wrap { width: min(1200px, calc(100% - 48px)); margin-inline: auto; }
+    .topbar { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid rgba(22,46,67,.08); background: rgba(242,239,231,.92); backdrop-filter: blur(16px); }
+    .nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 25px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand-mark { width: 43px; height: 43px; display: grid; place-items: center; border-radius: 14px 14px 14px 4px; background: var(--yellow); color: var(--navy); font-size: 14px; font-weight: 900; box-shadow: 4px 4px 0 var(--blue); }
+    .brand-title { font-weight: 850; font-size: 16px; line-height: 1.05; letter-spacing: -.04em; }
+    .brand-title small { display: block; margin-top: 5px; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: clamp(16px, 2.7vw, 36px); }
+    .nav-links a { color: var(--muted); font-size: 13px; font-weight: 750; text-decoration: none; transition: color .2s ease; }
+    .nav-links a:hover { color: var(--blue); }
+    .nav-links .nav-cta { padding: 11px 17px; border-radius: 999px; background: var(--navy); color: white; }
+    .nav-links .nav-cta:hover { background: var(--blue); color: white; }
+    .hero { position: relative; overflow: hidden; color: white; background: var(--navy); }
+    .hero::before, .hero::after { position: absolute; pointer-events: none; content: ""; }
+    .hero::before { inset: 0; opacity: .15; background-image: linear-gradient(rgba(255,255,255,.17) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.17) 1px, transparent 1px); background-size: 48px 48px; mask-image: linear-gradient(90deg, black, transparent 90%); }
+    .hero::after { width: 520px; height: 520px; top: -280px; right: 7%; border: 1px solid rgba(245,206,36,.25); border-radius: 50%; box-shadow: 0 0 0 36px rgba(245,206,36,.035), 0 0 0 72px rgba(245,206,36,.025); }
+    .hero-inner { position: relative; z-index: 1; min-height: 680px; display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(38px, 6vw, 80px); align-items: center; padding-block: 68px 60px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--blue); font-size: 11px; font-weight: 850; letter-spacing: .15em; text-transform: uppercase; }
+    .eyebrow::before { width: 28px; height: 2px; background: var(--yellow); content: ""; }
+    .hero .eyebrow { color: var(--yellow); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 610px; margin: 21px 0 20px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(52px, 7.1vw, 88px); font-weight: 500; line-height: .96; letter-spacing: -.065em; }
+    h1 em { color: var(--yellow); font-weight: 500; }
+    .hero-copy { max-width: 505px; color: rgba(255,255,255,.75); font-size: clamp(16px, 1.5vw, 18px); }
+    .hero-copy strong { color: white; }
+    .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 13px; margin-top: 29px; }
+    .button { display: inline-flex; min-height: 50px; align-items: center; justify-content: center; gap: 10px; padding: 0 20px; border: 0; border-radius: 999px; background: var(--yellow); color: var(--navy); font-weight: 850; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+    .button:hover { transform: translateY(-2px); box-shadow: 0 11px 28px rgba(245,206,36,.24); background: #ffdb46; }
+    .button-dark { background: var(--navy); color: white; }
+    .button-dark:hover { background: var(--blue); }
+    .hero-note { display: flex; align-items: center; gap: 11px; margin-top: 30px; color: rgba(255,255,255,.62); font-size: 12px; }
+    .online-dot { width: 9px; height: 9px; border-radius: 50%; background: #80d29a; box-shadow: 0 0 0 5px rgba(128,210,154,.12); }
+    .showcase { min-width: 0; }
+    .showcase-window { position: relative; padding: 12px; border: 1px solid rgba(255,255,255,.25); border-radius: 24px; background: rgba(255,255,255,.12); box-shadow: 0 32px 80px rgba(0,0,0,.24); transform: rotate(1deg); }
+    .browser-bar { height: 31px; display: flex; align-items: center; gap: 6px; padding: 0 7px 10px; }
+    .browser-bar i { width: 7px; height: 7px; border-radius: 50%; background: #f4b17e; }
+    .browser-bar i:nth-child(2) { background: var(--yellow); }
+    .browser-bar i:nth-child(3) { background: #88c9ae; }
+    .browser-address { height: 15px; flex: 1; margin-left: 8px; border-radius: 999px; background: rgba(255,255,255,.17); }
+    .showcase-image { overflow: hidden; aspect-ratio: 1.58 / 1; border-radius: 14px; background: var(--paper2); }
+    .showcase-image img { width: 100%; height: 100%; object-fit: cover; object-position: center 38%; transition: opacity .2s ease, transform .5s ease; }
+    .showcase-window:hover .showcase-image img { transform: scale(1.025); }
+    .showcase-badge { position: absolute; top: 27px; right: 25px; padding: 7px 11px; border-radius: 999px; background: var(--yellow); color: var(--navy); font-size: 10px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
+    .showcase-info { display: flex; align-items: center; justify-content: space-between; gap: 22px; padding: 18px 5px 4px; }
+    .showcase-info h2 { margin: 0 0 3px; color: white; font-family: Georgia, "Times New Roman", serif; font-size: 26px; font-weight: 500; letter-spacing: -.04em; }
+    .showcase-info p { margin: 0; color: rgba(255,255,255,.63); font-size: 12px; }
+    .showcase-controls { display: flex; gap: 8px; flex: 0 0 auto; }
+    .circle-button { width: 41px; height: 41px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.3); border-radius: 50%; background: transparent; color: white; font-size: 18px; cursor: pointer; transition: background .2s ease, color .2s ease; }
+    .circle-button:hover { background: var(--yellow); color: var(--navy); }
+    .showcase-tabs { display: flex; gap: 8px; overflow-x: auto; padding: 19px 0 2px; scrollbar-width: thin; scrollbar-color: var(--blue) transparent; }
+    .showcase-tab { flex: 0 0 auto; padding: 8px 12px; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; background: transparent; color: rgba(255,255,255,.68); font-size: 10px; font-weight: 750; cursor: pointer; transition: .2s ease; }
+    .showcase-tab[aria-pressed="true"], .showcase-tab:hover { border-color: var(--yellow); background: var(--yellow); color: var(--navy); }
+    .hero-bottom { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 16px 0 19px; border-top: 1px solid rgba(255,255,255,.16); color: rgba(255,255,255,.56); font-size: 11px; }
+    .hero-bottom strong { color: white; font-weight: 650; }
+    .section { padding-block: 98px; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 28px; margin-bottom: 38px; }
+    .section-head h2 { max-width: 720px; margin: 11px 0 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(38px, 5.5vw, 66px); font-weight: 500; line-height: .98; letter-spacing: -.06em; }
+    .section-head p { max-width: 365px; margin: 0; color: var(--muted); font-size: 14px; }
+    .about { position: relative; overflow: hidden; color: white; background: var(--navy2); }
+    .about::after { position: absolute; right: -125px; bottom: -235px; width: 500px; height: 500px; border: 1px solid rgba(245,206,36,.24); border-radius: 50%; box-shadow: 0 0 0 40px rgba(245,206,36,.04), 0 0 0 80px rgba(245,206,36,.035); content: ""; }
+    .about-grid { position: relative; z-index: 1; display: grid; grid-template-columns: .88fr 1.12fr; gap: clamp(38px, 8vw, 120px); align-items: center; }
+    .about .eyebrow { color: var(--yellow); }
+    .about h2 { margin: 14px 0 20px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(40px, 5vw, 62px); font-weight: 500; line-height: .98; letter-spacing: -.065em; }
+    .about-lead { max-width: 475px; color: rgba(255,255,255,.7); font-size: 17px; }
+    .about-card { padding: clamp(25px, 4vw, 42px); border: 1px solid rgba(255,255,255,.2); border-radius: var(--radius); background: rgba(255,255,255,.07); backdrop-filter: blur(8px); }
+    .about-card blockquote { margin: 0; color: white; font-family: Georgia, "Times New Roman", serif; font-size: clamp(23px, 2.6vw, 32px); line-height: 1.25; letter-spacing: -.035em; }
+    .about-card blockquote::before { display: block; margin-bottom: 12px; color: var(--yellow); content: "“"; font-size: 66px; line-height: .5; }
+    .about-card p { margin: 21px 0 0; color: rgba(255,255,255,.68); font-size: 14px; }
+    .skill-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 23px; }
+    .skill-pill { padding: 8px 12px; border: 1px solid rgba(255,255,255,.24); border-radius: 999px; color: var(--yellow); font-size: 11px; font-weight: 800; }
+    .works { background: var(--white); }
+    .work-filters { display: flex; flex-wrap: wrap; gap: 9px; margin: -9px 0 25px; }
+    .filter-button { padding: 9px 15px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--muted); font-size: 12px; font-weight: 750; cursor: pointer; transition: .2s ease; }
+    .filter-button[aria-pressed="true"], .filter-button:hover { border-color: var(--navy); background: var(--navy); color: white; }
+    .project-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 17px; }
+    .project-card { overflow: hidden; grid-column: span 3; border: 1px solid rgba(22,46,67,.11); border-radius: 23px; background: var(--paper); transition: transform .25s ease, box-shadow .25s ease; }
+    .project-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .project-card.wide { grid-column: span 6; display: grid; grid-template-columns: 1.08fr .92fr; align-items: stretch; }
+    .project-visual { position: relative; min-width: 0; min-height: 230px; overflow: hidden; background: var(--paper2); }
+    .project-card.wide .project-visual { min-height: 330px; }
+    .project-visual > button { width: 100%; height: 100%; min-height: inherit; display: block; padding: 0; border: 0; background: transparent; cursor: zoom-in; }
+    .project-visual img { width: 100%; height: 100%; min-height: inherit; object-fit: cover; transition: transform .5s ease; }
+    .project-card:hover .project-visual img { transform: scale(1.035); }
+    .project-number { position: absolute; top: 14px; left: 14px; display: grid; width: 36px; height: 36px; place-items: center; border-radius: 50%; background: var(--yellow); color: var(--navy); font-size: 10px; font-weight: 900; pointer-events: none; }
+    .project-kind { position: absolute; right: 13px; top: 14px; padding: 7px 10px; border: 1px solid rgba(255,255,255,.34); border-radius: 999px; background: rgba(16,44,67,.77); color: white; font-size: 9px; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; pointer-events: none; }
+    .project-thumbs { position: absolute; right: 12px; bottom: 12px; display: flex; gap: 7px; padding: 5px; border-radius: 13px; background: rgba(16,44,67,.78); }
+    .project-thumbs button { width: 58px; height: 42px; overflow: hidden; padding: 0; border: 1px solid rgba(255,255,255,.35); border-radius: 8px; background: transparent; cursor: zoom-in; }
+    .project-thumbs img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+    .project-body { display: flex; flex-direction: column; justify-content: space-between; padding: clamp(22px, 3vw, 34px); }
+    .project-card.wide .project-body { min-height: 330px; }
+    .project-body h3 { margin: 0 0 8px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(25px, 3vw, 37px); font-weight: 500; line-height: 1.05; letter-spacing: -.05em; }
+    .project-body p { margin: 0; color: var(--muted); font-size: 13px; }
+    .project-foot { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; font-weight: 750; }
+    .project-foot a { color: var(--blue); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    .project-card[hidden] { display: none; }
+    .process { background: var(--paper); }
+    .process-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .process-card { position: relative; min-height: 218px; padding: 25px; border: 1px solid var(--line); border-radius: 21px; background: rgba(255,254,250,.72); }
+    .process-card::after { position: absolute; top: 30px; right: 25px; color: rgba(40,119,155,.18); content: "↗"; font-size: 31px; font-weight: 300; }
+    .process-num { color: var(--blue); font-size: 11px; font-weight: 900; letter-spacing: .16em; }
+    .process-card h3 { margin: 37px 0 9px; font-family: Georgia, "Times New Roman", serif; font-size: 25px; font-weight: 500; letter-spacing: -.04em; }
+    .process-card p { max-width: 285px; margin: 0; color: var(--muted); font-size: 13px; }
+    .prices { color: white; background: var(--navy); }
+    .prices .eyebrow { color: var(--yellow); }
+    .prices .section-head p { color: rgba(255,255,255,.65); }
+    .price-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .price-card { position: relative; overflow: hidden; display: flex; min-height: 310px; flex-direction: column; padding: 27px; border: 1px solid rgba(255,255,255,.2); border-radius: 22px; background: rgba(255,255,255,.06); }
+    .price-card::after { position: absolute; right: -50px; bottom: -78px; width: 180px; height: 180px; border: 1px solid rgba(245,206,36,.23); border-radius: 50%; box-shadow: 0 0 0 22px rgba(245,206,36,.03); content: ""; }
+    .price-card.featured { border-color: var(--yellow); background: var(--yellow); color: var(--navy); transform: translateY(-10px); }
+    .price-index { color: var(--yellow); font-size: 10px; font-weight: 900; letter-spacing: .13em; }
+    .featured .price-index { color: var(--blue); }
+    .price-card h3 { position: relative; z-index: 1; margin: 27px 0 10px; font-family: Georgia, "Times New Roman", serif; font-size: 31px; font-weight: 500; letter-spacing: -.045em; }
+    .price-card p { position: relative; z-index: 1; max-width: 280px; color: rgba(255,255,255,.68); font-size: 13px; }
+    .price-card.featured p { color: rgba(16,44,67,.72); }
+    .price-value { position: relative; z-index: 1; margin-top: auto; font-size: 30px; font-weight: 900; letter-spacing: -.05em; }
+    .price-value small { display: block; margin-top: 4px; color: rgba(255,255,255,.62); font-size: 10px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+    .price-card.featured .price-value small { color: rgba(16,44,67,.65); }
+    .price-extra { margin-top: 25px; border: 1px solid rgba(255,255,255,.19); border-radius: 18px; background: rgba(255,255,255,.04); }
+    .price-extra summary { padding: 17px 21px; color: white; font-size: 14px; font-weight: 800; cursor: pointer; }
+    .extra-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 32px; padding: 0 21px 20px; }
+    .extra-item { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid rgba(255,255,255,.12); color: rgba(255,255,255,.77); font-size: 12px; }
+    .extra-item b { flex: 0 0 auto; color: var(--yellow); font-size: 12px; }
+    .price-note { margin: 18px 0 0; color: rgba(255,255,255,.56); font-size: 11px; }
+    .contact { padding-block: 86px; }
+    .contact-box { position: relative; overflow: hidden; display: grid; grid-template-columns: 1.15fr .85fr; gap: 35px; align-items: center; padding: clamp(30px, 5vw, 60px); border-radius: 32px; background: var(--yellow); }
+    .contact-box::after { position: absolute; right: -115px; top: -190px; width: 390px; height: 390px; border: 1px solid rgba(16,44,67,.22); border-radius: 50%; box-shadow: 0 0 0 34px rgba(16,44,67,.045), 0 0 0 68px rgba(16,44,67,.035); content: ""; }
+    .contact-content, .contact-action { position: relative; z-index: 1; }
+    .contact-box h2 { max-width: 650px; margin: 12px 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(42px, 5.5vw, 68px); font-weight: 500; line-height: .96; letter-spacing: -.07em; }
+    .contact-box p { max-width: 470px; margin: 0; color: rgba(16,44,67,.73); }
+    .contact-action { display: flex; justify-content: end; }
+    .telegram-button { min-width: 220px; min-height: 62px; justify-content: space-between; padding-inline: 20px; background: var(--navy); color: white; box-shadow: 0 12px 25px rgba(16,44,67,.18); }
+    .telegram-button:hover { background: var(--blue); }
+    footer { padding: 26px 0 34px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .footer-inner strong { color: var(--ink); }
+    .footer-links { display: flex; gap: 18px; }
+    .footer-links a { text-decoration: none; }
+    .footer-links a:hover { color: var(--blue); }
+    dialog { width: min(1180px, calc(100% - 28px)); max-width: none; max-height: calc(100% - 28px); padding: 8px; border: 0; border-radius: 19px; background: var(--white); box-shadow: 0 28px 100px rgba(0,0,0,.42); }
+    dialog::backdrop { background: rgba(6,22,36,.86); backdrop-filter: blur(6px); }
+    dialog img { width: 100%; max-height: calc(100vh - 90px); border-radius: 12px; object-fit: contain; }
+    .dialog-close { position: sticky; z-index: 1; top: 8px; float: right; width: 40px; height: 40px; margin: 8px; border: 0; border-radius: 50%; background: var(--yellow); color: var(--navy); font-size: 21px; cursor: pointer; }
+    @media (max-width: 900px) {
+      .hero-inner { min-height: auto; grid-template-columns: 1fr; padding-block: 58px 30px; }
+      .hero-copy { max-width: 680px; }
+      .showcase { width: min(720px, 100%); margin-inline: auto; }
+      .about-grid { grid-template-columns: 1fr; gap: 30px; }
+      .project-card.wide { grid-template-columns: 1fr; }
+      .project-card.wide .project-visual, .project-card.wide .project-body { min-height: 0; }
+      .project-card.wide .project-visual { height: 330px; }
+      .project-card.wide .project-body { min-height: 225px; }
+      .section-head { align-items: start; flex-direction: column; }
+      .contact-box { grid-template-columns: 1fr; }
+      .contact-action { justify-content: start; }
+    }
+    @media (max-width: 650px) {
+      .wrap { width: min(100% - 30px, 1200px); }
+      .nav { min-height: 70px; }
+      .brand-title { font-size: 14px; }
+      .nav-links { max-width: 56vw; gap: 15px; overflow-x: auto; scrollbar-width: none; }
+      .nav-links::-webkit-scrollbar { display: none; }
+      .nav-links a { flex: 0 0 auto; font-size: 11px; }
+      .nav-links .nav-cta { padding: 9px 12px; }
+      .hero-inner { gap: 37px; padding-block: 48px 26px; }
+      h1 { font-size: clamp(48px, 15vw, 70px); }
+      .hero-bottom { align-items: start; flex-direction: column; }
+      .showcase-window { padding: 7px; border-radius: 18px; }
+      .showcase-image { border-radius: 11px; }
+      .showcase-info h2 { font-size: 22px; }
+      .showcase-info p { max-width: 230px; }
+      .showcase-badge { top: 20px; right: 16px; font-size: 8px; }
+      .showcase-tab { padding: 7px 10px; font-size: 9px; }
+      .section { padding-block: 70px; }
+      .project-grid { grid-template-columns: 1fr; }
+      .project-card, .project-card.wide { grid-column: span 1; display: flex; flex-direction: column; }
+      .project-visual, .project-card.wide .project-visual { height: 235px; min-height: 235px; }
+      .project-visual img { min-height: 235px; }
+      .project-card.wide .project-body { min-height: 205px; }
+      .process-grid, .price-grid { grid-template-columns: 1fr; }
+      .process-card { min-height: 185px; }
+      .process-card h3 { margin-top: 27px; }
+      .price-card { min-height: 265px; }
+      .price-card.featured { transform: none; }
+      .extra-list { grid-template-columns: 1fr; }
+      .contact-box { gap: 25px; }
+      .footer-inner { align-items: start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="Основная навигация">
+      <a class="brand" href="#top" aria-label="Кирилл Холдобо — наверх">
+        <span class="brand-mark" aria-hidden="true">KH</span>
+        <span class="brand-title">Кирилл Холдобо<small>разработчик сайтов</small></span>
+      </a>
+      <div class="nav-links">
+        <a href="#about">Обо мне</a>
+        <a href="#works">Работы</a>
+        <a href="#prices">Услуги и цены</a>
+        <a class="nav-cta" href="https://t.me/h_oldik" target="_blank" rel="noopener noreferrer">Telegram ↗</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-inner wrap">
+        <div>
+          <span class="eyebrow">WordPress · Tilda · разработка</span>
+          <h1 id="hero-title">Сайт должен <em>работать.</em></h1>
+          <p class="hero-copy"><strong>Я Кирилл Холдобо, разработчик.</strong> Пишу код, работаю с WordPress и Tilda, проверяю сайт на телефоне и остаюсь на связи после запуска.</p>
+          <div class="hero-actions">
+            <a class="button" href="#works">Смотреть проекты <span aria-hidden="true">↘</span></a>
+            <a class="button button-dark" href="https://t.me/h_oldik" target="_blank" rel="noopener noreferrer">Написать мне <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hero-note"><span class="online-dot" aria-hidden="true"></span><span>От первого экрана до запуска и поддержки</span></div>
+        </div>
+
+        <div class="showcase" aria-label="Выбранные работы">
+          <div class="showcase-window">
+            <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span class="browser-address"></span></div>
+            <div class="showcase-image"><img id="showcase-image" src="shop-home.png" alt="Главная страница интернет-магазина SHOP.CO"></div>
+            <span class="showcase-badge" id="showcase-badge">Мой проект</span>
+            <div class="showcase-info">
+              <div>
+                <h2 id="showcase-title">SHOP.CO</h2>
+                <p id="showcase-description">Интернет-магазин · главная страница</p>
+              </div>
+              <div class="showcase-controls">
+                <button class="circle-button" id="showcase-prev" type="button" aria-label="Предыдущий проект">←</button>
+                <button class="circle-button" id="showcase-next" type="button" aria-label="Следующий проект">→</button>
+              </div>
+            </div>
+          </div>
+          <div class="showcase-tabs" role="group" aria-label="Выбрать проект">
+            <button class="showcase-tab" type="button" aria-pressed="true" data-image="shop-home.png" data-alt="Главный экран интернет-магазина SHOP.CO" data-title="SHOP.CO" data-description="Интернет-магазин · главная страница" data-badge="Мой проект">SHOP.CO</button>
+            <button class="showcase-tab" type="button" aria-pressed="false" data-image="plumbing-home.png" data-alt="Главный экран сайта Plumbing Service" data-title="Plumbing Service" data-description="Сайт компании · главный экран" data-badge="Мой проект">Plumbing</button>
+          </div>
+        </div>
+      </div>
+      <div class="hero-bottom wrap"><span><strong>Дизайн · разработка · адаптация</strong></span><span>Листай, чтобы посмотреть работы и цены ↓</span></div>
+    </section>
+
+    <section class="about section" id="about">
+      <div class="about-grid wrap">
+        <div>
+          <span class="eyebrow">Обо мне</span>
+          <h2>Собираю идею в удобный сайт.</h2>
+          <p class="about-lead">Меня зовут Кирилл Холдобо. Мне важно, чтобы сайт одинаково хорошо выглядел на большом экране и телефоне — и продолжал работать после запуска.</p>
+        </div>
+        <div class="about-card">
+          <blockquote>Пишу код, работаю с WordPress и Tilda, проверяю сайт на телефоне. После запуска остаюсь на связи.</blockquote>
+          <div class="skill-row" aria-label="Технологии и подход">
+            <span class="skill-pill">WordPress</span><span class="skill-pill">Tilda</span><span class="skill-pill">Адаптивная вёрстка</span><span class="skill-pill">Поддержка</span>
+          </div>
+          <p>Без потери деталей между макетом, компьютером и мобильной версией.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="works section" id="works">
+      <div class="wrap">
+        <div class="section-head">
+          <div><span class="eyebrow">Портфолио</span><h2>Мои работы.</h2></div>
+          <p>Скриншоты Plumbing Service и SHOP.CO — проекты, которые прислал Кирилл.</p>
+        </div>
+        <div class="work-filters" role="group" aria-label="Фильтр проектов">
+          <button class="filter-button" type="button" aria-pressed="true" data-filter="all">Все · 2</button>
+          <button class="filter-button" type="button" aria-pressed="false" data-filter="mine">Мои работы · 2</button>
+        </div>
+
+        <div class="project-grid">
+          <article class="project-card wide" data-kind="mine">
+            <div class="project-visual">
+              <button type="button" class="lightbox-trigger" data-full="plumbing-home.png" aria-label="Увеличить главный экран Plumbing Service"><img src="plumbing-home.png" alt="Главный экран Plumbing Service" loading="lazy"></button>
+              <span class="project-number">01</span><span class="project-kind">Моя работа</span>
+              <div class="project-thumbs">
+                <button type="button" class="lightbox-trigger" data-full="plumbing-services.png" aria-label="Увеличить страницу услуг Plumbing Service"><img src="plumbing-services.png" alt="Страница услуг Plumbing Service" loading="lazy"></button>
+              </div>
+            </div>
+            <div class="project-body">
+              <div><span class="eyebrow">Сайт компании</span><h3>Plumbing Service</h3><p>Главная страница и раздел услуг для сайта поставщика строительных материалов.</p></div>
+              <div class="project-foot"><span>Главная · услуги</span><span>2026</span></div>
+            </div>
+          </article>
+
+          <article class="project-card" data-kind="mine">
+            <div class="project-visual">
+              <button type="button" class="lightbox-trigger" data-full="shop-home.png" aria-label="Увеличить главную страницу SHOP.CO"><img src="shop-home.png" alt="Главная страница магазина одежды SHOP.CO" loading="lazy"></button>
+              <span class="project-number">02</span><span class="project-kind">Моя работа</span>
+              <div class="project-thumbs">
+                <button type="button" class="lightbox-trigger" data-full="shop-styles.png" aria-label="Увеличить страницу стилей SHOP.CO"><img src="shop-styles.png" alt="Раздел выбора стиля SHOP.CO" loading="lazy"></button>
+                <button type="button" class="lightbox-trigger" data-full="shop-reviews.png" aria-label="Увеличить отзывы SHOP.CO"><img src="shop-reviews.png" alt="Отзывы SHOP.CO" loading="lazy"></button>
+              </div>
+            </div>
+            <div class="project-body"><div><span class="eyebrow">Интернет-магазин</span><h3>SHOP.CO</h3><p>Главная, выбор стиля и отзывы для магазина одежды.</p></div><div class="project-foot"><span>Главная · коллекция · отзывы</span><span>2026</span></div></div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="process section" id="process">
+      <div class="wrap">
+        <div class="section-head"><div><span class="eyebrow">Как я работаю</span><h2>Понятно на каждом этапе.</h2></div><p>От задачи до готовой страницы — с проверкой того, как сайт выглядит на телефоне.</p></div>
+        <div class="process-grid">
+          <article class="process-card"><span class="process-num">01 / ОБСУЖДЕНИЕ</span><h3>Разбираемся в задаче</h3><p>Определяем, для кого сайт, что он должен рассказать и какие разделы нужны.</p></article>
+          <article class="process-card"><span class="process-num">02 / РАЗРАБОТКА</span><h3>Собираю сайт</h3><p>Работаю с WordPress или Tilda и проверяю страницы на компьютере и телефоне.</p></article>
+          <article class="process-card"><span class="process-num">03 / ЗАПУСК</span><h3>Остаюсь на связи</h3><p>После публикации можно обратиться по вопросам сайта и его поддержки.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="prices section" id="prices">
+      <div class="wrap">
+        <div class="section-head"><div><span class="eyebrow">Услуги и цены</span><h2>Стоимость проекта.</h2></div><p>Те же стартовые цены, что в примере. Итог зависит от объёма страниц и нужных функций.</p></div>
+        <div class="price-grid">
+          <article class="price-card"><span class="price-index">01 / ОДНА СТРАНИЦА</span><h3>Лендинг</h3><p>Одна страница для услуги, продукта или предложения.</p><div class="price-value">от 30 000 ₽<small>стоимость проекта</small></div></article>
+          <article class="price-card featured"><span class="price-index">02 / ДЛЯ КОМПАНИИ</span><h3>Сайт компании</h3><p>Разделы о компании, услугах, проектах и контактах.</p><div class="price-value">от 45 000 ₽<small>стоимость проекта</small></div></article>
+          <article class="price-card"><span class="price-index">03 / ДЛЯ ПРОДАЖ</span><h3>Интернет-магазин</h3><p>Каталог, страницы товаров и структура для онлайн-продаж.</p><div class="price-value">от 70 000 ₽<small>стоимость проекта</small></div></article>
+        </div>
+        <details class="price-extra">
+          <summary>Дополнительные услуги и цены</summary>
+          <div class="extra-list">
+            <div class="extra-item"><span>Интерактивный каталог</span><b>от 155 000 ₽</b></div>
+            <div class="extra-item"><span>Онлайн-платформа</span><b>от 230 000 ₽</b></div>
+            <div class="extra-item"><span>Макеты в Figma</span><b>по задаче</b></div>
+            <div class="extra-item"><span>Вёрстка по макету</span><b>от 15 000 ₽</b></div>
+            <div class="extra-item"><span>Подключение оплаты</span><b>от 8 000 ₽</b></div>
+            <div class="extra-item"><span>Бот в Telegram</span><b>от 15 000 ₽</b></div>
+            <div class="extra-item"><span>Обмен остатками</span><b>от 22 000 ₽</b></div>
+            <div class="extra-item"><span>Подключение CRM</span><b>от 15 000 ₽</b></div>
+            <div class="extra-item"><span>Доработка сайта</span><b>от 1 800 ₽</b></div>
+            <div class="extra-item"><span>Ускорение сайта</span><b>от 4 000 ₽</b></div>
+            <div class="extra-item"><span>Мобильная версия</span><b>от 5 000 ₽</b></div>
+            <div class="extra-item"><span>Обслуживание</span><b>от 7 000 ₽ / мес.</b></div>
+          </div>
+        </details>
+        <p class="price-note">Для доработок WordPress в примере указана стартовая цена от 2 000 ₽.</p>
+      </div>
+    </section>
+
+    <section class="contact wrap" id="contact">
+      <div class="contact-box">
+        <div class="contact-content"><span class="eyebrow">Обсудим проект?</span><h2>Расскажи, какой сайт нужен.</h2><p>Напиши мне в Telegram — обсудим задачу, формат сайта и следующие шаги.</p></div>
+        <div class="contact-action"><a class="button telegram-button" href="https://t.me/h_oldik" target="_blank" rel="noopener noreferrer"><span>Написать @h_oldik</span><span aria-hidden="true">↗</span></a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="footer-inner wrap"><strong>Кирилл Холдобо · разработчик сайтов</strong><div class="footer-links"><a href="#works">Работы</a><a href="#prices">Цены</a><a href="https://t.me/h_oldik" target="_blank" rel="noopener noreferrer">Telegram ↗</a></div></div></footer>
+
+  <dialog id="image-viewer" aria-label="Просмотр работы"><button class="dialog-close" type="button" aria-label="Закрыть просмотр">×</button><img alt=""></dialog>
+  <script>
+    const tabs = [...document.querySelectorAll('.showcase-tab')];
+    const showcaseImage = document.querySelector('#showcase-image');
+    const showcaseTitle = document.querySelector('#showcase-title');
+    const showcaseDescription = document.querySelector('#showcase-description');
+    const showcaseBadge = document.querySelector('#showcase-badge');
+    let activeShowcase = 0;
+
+    function selectShowcase(index) {
+      activeShowcase = (index + tabs.length) % tabs.length;
+      const selected = tabs[activeShowcase];
+      tabs.forEach((tab, i) => tab.setAttribute('aria-pressed', String(i === activeShowcase)));
+      showcaseImage.style.opacity = '0.25';
+      window.setTimeout(() => {
+        showcaseImage.src = selected.dataset.image;
+        showcaseImage.alt = selected.dataset.alt;
+        showcaseTitle.textContent = selected.dataset.title;
+        showcaseDescription.textContent = selected.dataset.description;
+        showcaseBadge.textContent = selected.dataset.badge;
+        showcaseImage.style.opacity = '1';
+      }, 120);
+    }
+    tabs.forEach((tab, index) => tab.addEventListener('click', () => selectShowcase(index)));
+    document.querySelector('#showcase-prev').addEventListener('click', () => selectShowcase(activeShowcase - 1));
+    document.querySelector('#showcase-next').addEventListener('click', () => selectShowcase(activeShowcase + 1));
+
+    document.querySelectorAll('.filter-button').forEach((filter) => {
+      filter.addEventListener('click', () => {
+        document.querySelectorAll('.filter-button').forEach((button) => button.setAttribute('aria-pressed', String(button === filter)));
+        document.querySelectorAll('.project-card').forEach((card) => {
+          card.hidden = filter.dataset.filter !== 'all' && card.dataset.kind !== filter.dataset.filter;
+        });
+      });
+    });
+
+    const viewer = document.querySelector('#image-viewer');
+    const viewerImage = viewer.querySelector('img');
+    document.querySelectorAll('.lightbox-trigger').forEach((button) => {
+      button.addEventListener('click', () => {
+        const image = button.querySelector('img');
+        viewerImage.src = button.dataset.full;
+        viewerImage.alt = image.alt;
+        viewer.showModal();
+      });
+    });
+    viewer.querySelector('.dialog-close').addEventListener('click', () => viewer.close());
+    viewer.addEventListener('click', (event) => { if (event.target === viewer) viewer.close(); });
+  </script>
+</body>
+</html>
